@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d1b">
+<title>BILIM.ALL — Учебная платформа</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="bg-glow one"></div><div class="bg-glow two"></div>
+<header class="topbar">
+  <a class="brand" href="#" data-view="home"><span class="brand-symbol">B</span><span>BILIM<span class="accent">.ALL</span></span></a>
+  <nav class="desktop-nav">
+    <button data-view="courses" class="nav-btn">Курсы</button>
+    <button data-view="lessons" class="nav-btn">Видеоуроки</button>
+    <button data-view="tasks" class="nav-btn">Задания</button>
+    <button data-view="formulas" class="nav-btn">Формулы</button>
+  </nav>
+  <div class="top-actions">
+    <select id="language" aria-label="Язык"><option value="ru">RU</option><option value="kk">KZ</option><option value="en">EN</option></select>
+    <button class="profile-btn" data-view="progress">Мой прогресс ↗</button>
+    <button class="mobile-menu" id="mobileMenu">☰</button>
+  </div>
+</header>
+<main id="app">
+<section class="hero page-view" id="homeView">
+ <div class="hero-text">
+  <div class="eyebrow"><span class="live-dot"></span> ТВОЯ УЧЁБА — ТВОИ ПРАВИЛА</div>
+  <h1>Знания открывают<br><span>любые двери.</span></h1>
+  <p>Единая платформа для подготовки к ЕНТ, IELTS и SAT. Видеоуроки, задания, формулы и личный прогресс — в одном месте.</p>
+  <div class="hero-actions"><button class="primary-btn" data-view="courses">Выбрать направление <b>↗</b></button><button class="secondary-btn" data-view="lessons">Открыть видеоуроки</button></div>
+  <div class="hero-numbers"><div><b>11+</b><small>направлений</small></div><div><b>3</b><small>языка интерфейса</small></div><div><b>24/7</b><small>доступ к материалам</small></div></div>
+ </div>
+ <div class="hero-panel">
+  <div class="panel-top"><span>МОЁ ОБУЧЕНИЕ</span><span class="status">● ONLINE</span></div>
+  <h3>Продолжай двигаться</h3>
+  <p class="muted">Твой прогресс сохраняется на этом устройстве.</p>
+  <div class="overall"><div><span>Выполнено заданий и уроков</span><b id="heroPercent">0%</b></div><div class="track"><i id="heroBar"></i></div></div>
+  <div class="quick-links">
+   <button data-view="lessons"><span class="quick-icon purple">▶</span><span><b>Видеоуроки</b><small>Учись на примерах</small></span><strong>↗</strong></button>
+   <button data-view="tasks"><span class="quick-icon blue">✓</span><span><b>Практические задания</b><small>Проверь свои знания</small></span><strong>↗</strong></button>
+   <button data-view="formulas"><span class="quick-icon gold">∑</span><span><b>Формулы</b><small>Важное всегда под рукой</small></span><strong>↗</strong></button>
+  </div>
+ </div>
+</section>
+<section class="home-courses content-section">
+ <div class="section-heading"><div><div class="eyebrow">НАЧНИ СВОЙ ПУТЬ</div><h2>Популярные направления</h2></div><button class="text-btn" data-view="courses">Все направления ↗</button></div>
+ <div class="course-grid compact" id="homeCourseGrid"></div>
+</section>
+<section class="page-view hidden" id="coursesView">
+ <div class="page-heading"><div class="eyebrow">КАТАЛОГ ОБУЧЕНИЯ</div><h1>Выбери направление</h1><p>Открой курс, чтобы перейти к урокам, заданиям и материалам.</p></div>
+ <div class="filters" id="courseFilters"><button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="ent">ЕНТ / ҰБТ</button><button class="filter" data-filter="international">IELTS / SAT</button><button class="filter" data-filter="language">Языки</button></div>
+ <div class="course-grid" id="courseGrid"></div>
+</section>
+<section class="page-view hidden" id="lessonsView">
+ <div class="page-heading"><div class="eyebrow">ВИДЕО И ОБЪЯСНЕНИЯ</div><h1>Видеоуроки</h1><p>Выбери предмет и открой подборку обучающих видео. Ссылки ведут к видеоурокам на YouTube.</p></div>
+ <div class="filters" id="lessonFilters"><button class="filter active" data-subject="all">Все предметы</button><button class="filter" data-subject="math">Математика</button><button class="filter" data-subject="physics">Физика</button><button class="filter" data-subject="english">Английский</button><button class="filter" data-subject="history">История</button></div>
+ <div class="lesson-grid" id="lessonGrid"></div>
+</section>
+<section class="page-view hidden" id="tasksView">
+ <div class="page-heading"><div class="eyebrow">ЗАКРЕПИ ЗНАНИЯ</div><h1>Практические задания</h1><p>Выбери задание, ответь на вопрос и сразу узнай результат.</p></div>
+ <div class="task-layout"><div class="task-list" id="taskList"></div><div class="quiz-panel" id="quizPanel"><div class="empty-state"><div class="empty-icon">✓</div><h3>Выбери задание</h3><p>Здесь появится вопрос и варианты ответа.</p></div></div></div>
+</section>
+<section class="page-view hidden" id="formulasView">
+ <div class="page-heading"><div class="eyebrow">КРАТКИЙ СПРАВОЧНИК</div><h1>Формулы и правила</h1><p>Основные формулы для повторения перед экзаменами.</p></div>
+ <div class="filters" id="formulaFilters"><button class="filter active" data-subject="all">Все</button><button class="filter" data-subject="math">Математика</button><button class="filter" data-subject="physics">Физика</button></div>
+ <div class="formula-grid" id="formulaGrid"></div>
+</section>
+<section class="page-view hidden" id="progressView">
+ <div class="page-heading"><div class="eyebrow">ТВОИ РЕЗУЛЬТАТЫ</div><h1>Мой прогресс</h1><p>Отмеченные уроки и правильные ответы сохраняются в браузере этого устройства.</p></div>
+ <div class="stats-grid"><div class="stat-card"><span>Уроки завершены</span><b id="doneLessons">0</b></div><div class="stat-card"><span>Правильные ответы</span><b id="correctAnswers">0</b></div><div class="stat-card"><span>Общий прогресс</span><b id="totalProgress">0%</b></div></div>
+ <div class="progress-detail"><h3>Твои выполненные уроки</h3><div id="completedList" class="completed-list">Пока нет завершённых уроков.</div><button class="secondary-btn danger-btn" id="resetProgress">Сбросить прогресс</button></div>
+</section>
+<section class="page-view hidden" id="courseDetailView">
+ <button class="back-btn" data-view="courses">← Назад к направлениям</button>
+ <div id="courseDetail"></div>
+</section>
+</main>
+<footer><a class="brand" href="#" data-view="home"><span class="brand-symbol">B</span><span>BILIM<span class="accent">.ALL</span></span></a><span>Учись. Расти. Поступай.</span><small>© 2026 BILIM.ALL</small></footer>
+<script src="assets/app.js"></script>
+</body></html>
